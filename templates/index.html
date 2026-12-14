@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Attend | Smart Attendance</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">QR<span>Attend.</span></div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+        </div>
+        <a href="/admin-login" class="nav-btn">Admin login</a>
+    </nav>
+
+    <main id="home">
+        <section class="hero">
+            <div class="hero-content">
+                <div class="tag">Smart attendance system</div>
+
+                <h1>Take attendance in seconds with a QR code.</h1>
+
+                <p>
+                    Students scan, the system records the date and time,
+                    and you see the results instantly.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="/admin-login" class="primary-btn">Admin login</a>
+                    <a href="#features" class="secondary-btn">See how it works</a>
+                </div>
+
+                <ul class="hero-info">
+                    <li>Fast scanning</li>
+                    <li>Secure records</li>
+                    <li>Easy tracking</li>
+                </ul>
+            </div>
+
+            <div class="hero-visual">
+                <div class="chip chip-two">
+                    <span class="chip-dot"></span>
+                    <div>42 of 45 present<small>Today's session</small></div>
+                </div>
+
+                <div class="qr-card">
+                    <div class="qr-top">
+                        <span>QR Attend</span>
+                        <span class="live">● Live</span>
+                    </div>
+
+                    <div class="qr-placeholder">
+                        <svg viewBox="0 0 21 21" shape-rendering="crispEdges" fill="#06161f" aria-hidden="true">
+                            <defs>
+                                <g id="finder">
+                                    <path fill-rule="evenodd" d="M0 0h7v7H0zM1 1v5h5V1z"/>
+                                    <rect x="2" y="2" width="3" height="3"/>
+                                </g>
+                            </defs>
+                            <use href="#finder"/>
+                            <use href="#finder" x="14"/>
+                            <use href="#finder" y="14"/>
+                            <path d="M9 0h2v2H9zM11 3h2v2h-2zM8 5h2v2H8zM0 9h2v2H0zM3 9h1v2H3zM5 10h2v2H5zM9 9h3v2H9zM13 9h2v2h-2zM16 10h2v2h-2zM19 9h2v2h-2zM9 13h2v2H9zM12 14h2v2h-2zM15 13h2v3h-2zM18 14h3v2h-3zM9 17h2v2H9zM12 18h2v3h-2zM16 18h2v2h-2zM19 18h2v3h-2z"/>
+                        </svg>
+                    </div>
+
+                    <h3>Attendance session</h3>
+                    <p class="session-text">Scan the code to mark your attendance.</p>
+
+                    <div class="scan-status">
+                        <span>Session status</span>
+                        <strong>Ready to scan</strong>
+                    </div>
+                </div>
+
+                <div class="chip chip-one">
+                    <span class="chip-dot"></span>
+                    <div>Attendance marked<small>Just now</small></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features" id="features">
+            <div class="section-heading">
+                <h2>How QR Attend helps</h2>
+                <p>Less paperwork for staff, less waiting for students.</p>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h3M20 17v4"/></svg>
+                    </div>
+                    <h3>QR scanning</h3>
+                    <p>Students mark attendance by scanning one code. No forms, no roll call.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                    </div>
+                    <h3>Real-time records</h3>
+                    <p>Every scan is saved with the exact date and time.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>
+                    </div>
+                    <h3>Attendance reports</h3>
+                    <p>View and manage each student's attendance history in one place.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer id="about">
+            <div class="logo">QR<span>Attend.</span></div>
+            <p>Smart Attendance Management System © 2026</p>
+        </footer>
+    </main>
+
+</body>
+</html>

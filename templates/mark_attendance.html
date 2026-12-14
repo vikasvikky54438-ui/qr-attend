@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mark Attendance | QR Attend</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="dashboard">
+        <div class="dashboard-header">
+            <h1>QR Attend</h1>
+            <p>Student Attendance Portal</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>Mark Your Attendance</h2>
+            <p>Enter your registered roll number to continue.</p>
+
+            {% if message %}
+                <p>{{ message }}</p>
+            {% endif %}
+
+            <form method="POST">
+                <label>Roll Number</label>
+                <input
+                    type="text"
+                    name="roll_number"
+                    placeholder="Enter your roll number"
+                    required
+                >
+
+                <button type="submit">Submit Attendance →</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,6 @@
+venv/
+attendance.db
+static/qr_codes/
+__pycache__/
+create_admin.py
+appbackup.py

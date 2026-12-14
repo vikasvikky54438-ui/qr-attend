@@ -1,0 +1,357 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* ---------- 60 / 30 / 10 palette ----------
+   60%  deep ocean ink   -> page background
+   30%  teal             -> glow behind the glass, soft tints
+   10%  amber            -> buttons, logo dot, small highlights only
+*/
+:root {
+    --bg: #06161f;
+    --teal: #14a39a;
+    --teal-deep: #0e5f63;
+    --amber: #ffb347;
+    --amber-hover: #ffc772;
+
+    --glass: rgba(255, 255, 255, 0.06);
+    --glass-border: rgba(255, 255, 255, 0.14);
+    --text: #eaf4f6;
+    --muted: #9db4bf;
+    --success: #5eead4;
+
+    --radius: 16px;
+    --page-pad: clamp(20px, 7vw, 110px);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; background: var(--bg); }
+
+body {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Soft colour behind the glass: glass needs something to blur */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(45vw 45vw at 8% 0%, rgba(20, 163, 154, 0.55), transparent 70%),
+        radial-gradient(40vw 40vw at 100% 38%, rgba(14, 95, 99, 0.65), transparent 70%),
+        radial-gradient(38vw 38vw at 18% 100%, rgba(14, 95, 99, 0.55), transparent 70%),
+        radial-gradient(14vw 14vw at 92% 6%, rgba(255, 179, 71, 0.28), transparent 70%);
+}
+
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* ---------- The glass surface (shared by every card) ---------- */
+.navbar,
+.qr-card,
+.chip,
+.feature-card,
+.stat-card,
+.action-card,
+.login-card,
+.table-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    height: 72px;
+    padding: 0 var(--page-pad);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-width: 0 0 1px 0;
+    border-radius: 0;
+}
+
+.logo { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+.logo span { color: var(--amber); }
+
+.nav-links { display: flex; gap: 32px; }
+.nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; transition: color .2s; }
+.nav-links a:hover { color: var(--text); }
+
+.nav-btn {
+    padding: 10px 18px;
+    background: var(--amber);
+    color: #1a1204;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: background .2s;
+}
+.nav-btn:hover { background: var(--amber-hover); }
+
+/* ---------- Buttons (work on <a> and <button>) ---------- */
+button,
+.primary-btn,
+.secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 22px;
+    border-radius: 11px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .2s, border-color .2s;
+}
+
+.primary-btn { background: var(--amber); color: #1a1204; border: 1px solid var(--amber); }
+.primary-btn:hover { background: var(--amber-hover); border-color: var(--amber-hover); }
+
+.secondary-btn { background: var(--glass); color: var(--text); border: 1px solid var(--glass-border); }
+.secondary-btn:hover { background: rgba(255, 255, 255, 0.12); }
+
+/* ---------- Small label pill ---------- */
+.tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 30px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 24px;
+}
+.tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--amber); }
+
+/* ---------- Home: hero ---------- */
+.hero {
+    min-height: 620px;
+    padding: 80px var(--page-pad);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+}
+
+.hero-content { max-width: 560px; }
+
+.hero h1 {
+    font-size: clamp(38px, 5.2vw, 62px);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    font-weight: 800;
+}
+
+.hero-content > p { color: var(--muted); font-size: 17px; line-height: 1.7; margin: 22px 0 32px; max-width: 460px; }
+
+.hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; }
+
+.hero-info { list-style: none; display: flex; gap: 22px; flex-wrap: wrap; margin-top: 32px; color: var(--muted); font-size: 13px; }
+.hero-info li::before { content: "✓"; color: var(--success); margin-right: 7px; font-weight: 700; }
+
+.hero-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    min-height: 440px;
+}
+
+.qr-card { position: relative; z-index: 2; width: 340px; padding: 24px; border-radius: 24px; }
+
+.qr-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; }
+.live { color: var(--success); }
+
+.qr-placeholder { background: #fff; border-radius: 14px; margin: 20px 0; padding: 22px; display: flex; justify-content: center; }
+.qr-placeholder svg { width: 100%; max-width: 190px; height: auto; display: block; }
+
+.qr-card h3 { font-size: 17px; }
+.session-text { color: var(--muted); font-size: 13px; margin-top: 4px; }
+
+.scan-status {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--glass-border);
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+}
+.scan-status strong { color: var(--success); font-weight: 600; }
+
+/* Small floating glass chips that overlap the QR card for depth */
+.chip {
+    position: absolute;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.chip small { display: block; color: var(--muted); font-size: 11px; font-weight: 500; }
+.chip-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--success); box-shadow: 0 0 10px var(--success); }
+.chip-one { left: -4%; bottom: 14%; }
+.chip-two { right: -2%; top: 10%; }
+.chip-two .chip-dot { background: var(--amber); box-shadow: 0 0 10px var(--amber); }
+
+/* ---------- Home: features ---------- */
+.features { padding: 80px var(--page-pad); }
+
+.section-heading { text-align: center; }
+.section-heading h2 { font-size: 32px; letter-spacing: -0.02em; }
+.section-heading p { color: var(--muted); margin-top: 8px; }
+
+.feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 44px; }
+
+.feature-card { padding: 28px; border-radius: var(--radius); transition: border-color .2s; }
+.feature-card:hover { border-color: rgba(255, 179, 71, 0.55); }
+
+.feature-icon {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(20, 163, 154, 0.18);
+    border: 1px solid rgba(94, 234, 212, 0.25);
+    color: var(--success);
+    border-radius: 12px;
+    margin-bottom: 18px;
+}
+.feature-icon svg { width: 22px; height: 22px; }
+
+.feature-card h3 { font-size: 17px; margin-bottom: 8px; }
+.feature-card p { color: var(--muted); font-size: 14px; line-height: 1.7; }
+
+footer {
+    padding: 28px var(--page-pad);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid var(--glass-border);
+}
+
+/* ---------- Admin login ---------- */
+.login-container { min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 25px; }
+
+.login-card { width: 100%; max-width: 420px; padding: 40px 34px; border-radius: 24px; }
+
+.login-logo { text-align: center; font-size: 22px; font-weight: 800; }
+.login-logo span { color: var(--amber); }
+.login-icon { font-size: 36px; text-align: center; margin: 26px 0 12px; }
+.login-card h1 { text-align: center; font-size: 26px; margin-bottom: 8px; letter-spacing: -0.02em; }
+.login-card > p { color: var(--muted); text-align: center; font-size: 14px; margin-bottom: 26px; }
+
+.login-card label { display: block; font-size: 13px; font-weight: 500; margin: 18px 0 8px; }
+
+.login-card input {
+    width: 100%;
+    padding: 13px 14px;
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid var(--glass-border);
+    border-radius: 11px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+.login-card input:focus { border-color: var(--amber); box-shadow: 0 0 0 3px rgba(255, 179, 71, 0.2); }
+
+.login-card form button { width: 100%; margin-top: 24px; background: var(--amber); color: #1a1204; border: none; }
+.login-card form button:hover { background: var(--amber-hover); }
+
+.back-home { display: block; text-align: center; margin-top: 22px; color: var(--muted); text-decoration: none; font-size: 13px; }
+.back-home:hover { color: var(--text); }
+
+/* ---------- Admin dashboard ---------- */
+.dashboard { padding: 48px var(--page-pad) 70px; min-height: calc(100vh - 72px); }
+
+.dashboard-header { margin-bottom: 36px; }
+.dashboard-header .tag { margin-bottom: 16px; }
+.dashboard-header h1 { font-size: 34px; letter-spacing: -0.02em; }
+.dashboard-header p { color: var(--muted); margin-top: 6px; }
+
+.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+.stat-card { padding: 24px; border-radius: var(--radius); }
+.stat-card span { color: var(--muted); font-size: 13px; font-weight: 500; }
+.stat-card h2 { font-size: 40px; letter-spacing: -0.02em; margin: 8px 0 4px; }
+.stat-card p { color: var(--muted); font-size: 13px; }
+
+.dashboard-section { margin-top: 48px; }
+.dashboard-section h2 { font-size: 20px; margin-bottom: 20px; }
+
+.action-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+.action-card { display: block; color: inherit; text-decoration: none; border-radius: var(--radius); padding: 26px; transition: border-color .2s, background .2s; }
+a.action-card:hover { border-color: rgba(255, 179, 71, 0.55); background: rgba(255, 255, 255, 0.09); }
+.action-card h3 { font-size: 17px; margin-bottom: 6px; }
+.action-card p { color: var(--muted); font-size: 14px; line-height: 1.65; }
+.action-card.is-disabled { opacity: 0.6; cursor: default; }
+
+.badge {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 9px;
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    vertical-align: middle;
+}
+
+/* ---------- Reusable table (students / records pages) ---------- */
+.table-card { border-radius: var(--radius); overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 14px 18px; text-align: left; }
+th { color: var(--muted); font-size: 12px; font-weight: 600; border-bottom: 1px solid var(--glass-border); }
+td { border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: rgba(255, 255, 255, 0.05); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 850px) {
+    .hero { flex-direction: column; text-align: center; }
+    .hero-content > p { margin-left: auto; margin-right: auto; }
+    .hero-buttons, .hero-info { justify-content: center; }
+    .feature-grid, .stats-grid, .action-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+    .navbar { height: 64px; }
+    .nav-links { display: none; }
+    .hero { padding: 56px var(--page-pad); }
+    .hero-visual { min-height: 0; }
+    .chip { display: none; }
+    .qr-card { width: 100%; max-width: 340px; }
+    .features { padding: 56px var(--page-pad); }
+    footer { flex-direction: column; text-align: center; }
+}

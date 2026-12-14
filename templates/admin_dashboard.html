@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | QR Attend</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">QR<span>Attend.</span></div>
+        <div class="nav-links">
+            <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('students') }}">Students</a>
+            <a href="{{ url_for('generate_qr') }}">Generate QR</a>
+            <a href="{{ url_for('attendance_records') }}">Attendance</a>
+            <a href="{{ url_for('sessions_page') }}">Sessions</a>
+        </div>
+        <a href="{{ url_for('logout') }}" class="nav-btn">Log out</a>
+    </nav>
+
+    <main class="dashboard">
+
+        <div class="dashboard-header">
+            <span class="tag">Admin panel</span>
+            <h1>Dashboard</h1>
+            <p>Welcome back, Administrator.</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span>Total students</span>
+                <h2>{{ stats.total_students }}</h2>
+                <p>Registered students</p>
+            </div>
+
+            <div class="stat-card">
+                <span>Present</span>
+                <h2>{{ stats.present_latest }}</h2>
+                <p>{% if stats.has_session %}In the latest session{% else %}No sessions yet{% endif %}</p>
+            </div>
+
+            <div class="stat-card">
+                <span>Absent</span>
+                <h2>{{ stats.absent_latest }}</h2>
+                <p>{% if stats.has_session %}In the latest session{% else %}No sessions yet{% endif %}</p>
+            </div>
+
+            <div class="stat-card">
+                <span>Attendance rate</span>
+                <h2>{{ stats.attendance_percent }}%</h2>
+                <p>Across {{ stats.total_sessions }} session{{ '' if stats.total_sessions == 1 else 's' }}</p>
+            </div>
+
+            <div class="stat-card">
+                <span>Total records</span>
+                <h2>{{ stats.total_records }}</h2>
+                <p>Attendance entries marked</p>
+            </div>
+        </div>
+
+        <section class="dashboard-section">
+            <h2>Quick actions</h2>
+
+            <div class="action-grid">
+                <a href="{{ url_for('students') }}" class="action-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2 .6 3.5 2.3 3.5 5.5"/></svg>
+                    </div>
+                    <h3>Manage students</h3>
+                    <p>Add, remove and download student reports.</p>
+                </a>
+
+                <a href="{{ url_for('generate_qr') }}" class="action-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h3M20 17v4"/></svg>
+                    </div>
+                    <h3>Generate QR code</h3>
+                    <p>Create a QR code for an attendance session.</p>
+                </a>
+
+                <a href="{{ url_for('attendance_records') }}" class="action-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>
+                    </div>
+                    <h3>Attendance records</h3>
+                    <p>View, filter, search and export attendance.</p>
+                </a>
+
+                <a href="{{ url_for('sessions_page') }}" class="action-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                    </div>
+                    <h3>Sessions</h3>
+                    <p>See active sessions and close them early.</p>
+                </a>
+
+                <a href="{{ url_for('export_summary') }}" class="action-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M4 19h16"/></svg>
+                    </div>
+                    <h3>Download report</h3>
+                    <p>Attendance summary for every student (CSV).</p>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>

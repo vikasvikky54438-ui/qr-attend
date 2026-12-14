@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate QR Code | QR Attend</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="dashboard">
+        <div class="dashboard-header">
+            <a href="/admin-dashboard">← Back to Dashboard</a>
+            <h1>Generate Attendance QR</h1>
+            <p>Create a QR code for your attendance session.</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>New Attendance Session</h2>
+
+            {% if token %}
+                <p>Attendance session created successfully!</p>
+                <p><strong>Session Token:</strong> {{ token }}</p>
+                <img src="{{ url_for('static', filename=qr_image) }}"
+     alt="Attendance QR Code"
+     width="250">
+            {% else %}
+                <form method="POST">
+                    <button type="submit">Generate QR Session →</button>
+                </form>
+            {% endif %}
+        </div>
+    </div>
+
+</body>
+</html>

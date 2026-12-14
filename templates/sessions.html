@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sessions | QR Attend</title>
+    <style>
+        :root {
+            --ink: #0b1117;
+            --glass: rgba(255, 255, 255, 0.05);
+            --line: rgba(255, 255, 255, 0.1);
+            --text: #e6edf3;
+            --muted: #8b98a5;
+            --teal: #2dd4bf;
+            --amber: #f5b942;
+            --red: #f87171;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--ink);
+            color: var(--text);
+            font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+            padding: 32px 20px;
+        }
+        .wrap { max-width: 900px; margin: 0 auto; }
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+        h1 { margin: 0; font-size: 1.6rem; }
+        .back { color: var(--teal); text-decoration: none; font-size: 0.95rem; }
+        .note { color: var(--muted); font-size: 0.9rem; margin: 0 0 24px; }
+        .card {
+            background: var(--glass);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+        }
+        .table-scroll { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; min-width: 520px; }
+        th, td { text-align: left; padding: 12px 10px; }
+        th {
+            color: var(--muted);
+            font-weight: 500;
+            font-size: 0.85rem;
+            border-bottom: 1px solid var(--line);
+        }
+        td { border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+        tr:last-child td { border-bottom: 0; }
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .badge.Active { background: rgba(45, 212, 191, 0.15); color: var(--teal); }
+        .badge.Closed { background: rgba(139, 152, 165, 0.15); color: var(--muted); }
+        .badge.Expired { background: rgba(245, 185, 66, 0.15); color: var(--amber); }
+        .close-btn {
+            background: transparent;
+            color: var(--red);
+            border: 1px solid rgba(248, 113, 113, 0.4);
+            border-radius: 8px;
+            padding: 6px 14px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+        .close-btn:hover { background: rgba(248, 113, 113, 0.1); }
+        .close-btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 1px; }
+        .none { color: var(--muted); font-size: 0.85rem; }
+        .empty { text-align: center; color: var(--muted); padding: 36px 10px; }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <div class="top">
+            <h1>Attendance sessions</h1>
+            <a class="back" href="{{ url_for('admin_dashboard') }}">Back to dashboard</a>
+        </div>
+        <p class="note">QR codes expire automatically {{ expiry }} minutes after they are generated. Close a session earlier to stop attendance right away.</p>
+
+        <div class="card">
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Session</th>
+                            <th>Created</th>
+                            <th>Marked</th>
+                            <th>Status</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for s in sessions_list %}
+                        <tr>
+                            <td>#{{ s.id }}</td>
+                            <td>{{ s.created_at }}</td>
+                            <td>{{ s.count }}</td>
+                            <td><span class="badge {{ s.status }}">{{ s.status }}</span></td>
+                            <td>
+                                {% if s.status == 'Active' %}
+                                <form method="post" action="{{ url_for('close_session', session_id=s.id) }}" onsubmit="return confirm('Close session #{{ s.id }}? Students will no longer be able to mark attendance.');">
+                                    <button class="close-btn" type="submit">Close</button>
+                                </form>
+                                {% else %}
+                                <span class="none">-</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="5" class="empty">No sessions yet. Generate a QR code to start one.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

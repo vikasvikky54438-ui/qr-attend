@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | QR Attend</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="login-card">
+
+            <div class="login-logo">QR<span>Attend.</span></div>
+
+            <div class="login-icon">🔐</div>
+
+            <h1>Admin Login</h1>
+            <p>Welcome back! Sign in to manage attendance.</p>
+
+            <form method="POST" action="/admin-login">
+
+    {% if error %}
+        <p style="color: #f87171;">{{ error }}</p>
+    {% endif %}
+
+    <label>Email Address</label>
+    <input type="email" name="email"
+           placeholder="Enter your email" required>
+
+    <label>Password</label>
+    <input type="password" name="password"
+           placeholder="Enter your password" required>
+
+    <button type="submit">Sign In →</button>
+
+</form>
+            <a href="/" class="back-home">← Back to Home</a>
+
+        </div>
+    </div>
+
+</body>
+</html>
