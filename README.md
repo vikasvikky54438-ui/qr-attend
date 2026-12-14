@@ -115,3 +115,4 @@ The live version runs on PythonAnywhere. In production, set the `SECRET_KEY` env
 ## Author
 
 Built by Vikas, a BCA student, as a portfolio project. GitHub: [vikasvikky54438-ui](https://github.com/vikasvikky54438-ui)
+[![Architecture diagram of vikasvikky54438-ui/qr-attend](https://gitdiagram.com/vikasvikky54438-ui/qr-attend/diagram.png)](https://gitdiagram.com/vikasvikky54438-ui/qr-attend?utm_source=readme&utm_medium=picture)
